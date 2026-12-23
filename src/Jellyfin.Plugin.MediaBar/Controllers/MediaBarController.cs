@@ -41,7 +41,7 @@ namespace Jellyfin.Plugin.MediaBar.Controllers
             {
                 contentType = "text/html";
             }
-        
+
             return Content(fileContents, contentType);
         }
 
@@ -54,7 +54,7 @@ namespace Jellyfin.Plugin.MediaBar.Controllers
             {
                 return NotFound();
             }
-            
+
             return Content(content, "text/plain");
         }
 
