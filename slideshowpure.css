@@ -2243,3 +2243,470 @@
     transition: none;
   }
 }
+
+/*
+ * Phone (portrait) hero, inspired by Netflix's mobile billboard:
+ * full-bleed key art, left-aligned title block, large touch targets and a
+ * snap-scrolling card rail that doubles as pagination. No Netflix assets.
+ */
+.mb-rail {
+  display: none;
+}
+
+/*
+ * Jellyfin 12 dropped the global .material-icons helper that older web
+ * clients shipped, so the bar's icon font has to be declared here.
+ */
+#slides-container .material-icons {
+  font-family: "Material Icons";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  :root,
+  :root.sspure-marquee,
+  :root.sspure-plate {
+    --slideshow-height: 66vh;
+    --slideshow-content-top: 54vh;
+    --slideshow-gutter: 1rem;
+    --slideshow-dots-reserve: 8.75rem;
+  }
+
+  /* Hero stage */
+  #slides-container .backdrop,
+  #slides-container:is(.layout-marquee, .layout-plate) .backdrop {
+    object-position: center 22%;
+    border-radius: 0;
+  }
+
+  #slides-container .gradient-overlay {
+    background: linear-gradient(
+      to top,
+      #000 0%,
+      rgb(0 0 0 / 0.78) 16%,
+      rgb(0 0 0 / 0.32) 42%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  #slides-container .backdrop-overlay {
+    background: rgb(0 0 0 / 0.12);
+  }
+
+  /* Title block: bottom-left like the Netflix billboard */
+  #slides-container .slide-content,
+  #slides-container:is(.layout-marquee, .layout-plate) .slide-content {
+    left: var(--slideshow-gutter);
+    right: var(--slideshow-gutter);
+    top: 3.75rem;
+    width: auto;
+    max-height: none;
+    bottom: calc(
+      var(--slideshow-height) - var(--slideshow-content-top) +
+        var(--slideshow-dots-reserve) + 0.5rem
+    );
+    padding: 0;
+    gap: 0.5rem;
+    align-items: flex-start;
+    justify-content: flex-end;
+    text-align: left;
+    transform: none;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  #slides-container .logo-container,
+  #slides-container:is(.layout-marquee, .layout-plate) .logo-container {
+    height: clamp(3.25rem, 9.5vh, 5.75rem);
+    justify-content: flex-start;
+    align-items: flex-end;
+    margin-bottom: 0.1rem;
+  }
+
+  #slides-container .logo {
+    object-position: left bottom;
+    filter: drop-shadow(0 2px 12px rgb(0 0 0 / 0.55));
+  }
+
+  /* Synopsis is part of the phone experience instead of being hidden */
+  #slides-container .plot-container,
+  #slides-container:is(.layout-marquee, .layout-plate) .plot-container {
+    display: block;
+    width: 100%;
+  }
+
+  #slides-container .plot,
+  #slides-container:is(.layout-marquee, .layout-plate) .plot {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: clamp(0.82rem, 3.5vw, 1rem);
+    line-height: 1.4;
+    color: rgb(255 255 255 / 0.82);
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
+  }
+
+  #slides-container .info-container,
+  #slides-container .misc-info,
+  #slides-container .genre,
+  #slides-container:is(.layout-marquee, .layout-plate) .info-container,
+  #slides-container:is(.layout-marquee, .layout-plate) .misc-info,
+  #slides-container:is(.layout-marquee, .layout-plate) .genre {
+    justify-content: flex-start;
+  }
+
+  #slides-container .spec-line,
+  #slides-container:is(.layout-marquee, .layout-plate) .spec-line {
+    font-size: clamp(0.6rem, 2.6vw, 0.72rem);
+    letter-spacing: 0.08em;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  #slides-container .spec-item {
+    white-space: nowrap;
+  }
+
+  #slides-container .spec-rail,
+  #slides-container:is(.layout-marquee, .layout-plate) .spec-rail {
+    width: 100%;
+    margin-top: 0.15rem;
+  }
+
+  /* Controls: one wide primary action, labelled secondary, square favourite */
+  #slides-container .button-container,
+  #slides-container:is(.layout-marquee, .layout-plate) .button-container {
+    width: 100%;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    justify-content: flex-start;
+    transform: none;
+  }
+
+  #slides-container .play-button,
+  #slides-container:is(.layout-marquee, .layout-plate) .play-button {
+    order: 0;
+    flex: 1 1 auto;
+    height: 3rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 0.35rem;
+    font-size: clamp(0.92rem, 4vw, 1.06rem);
+    font-weight: 700;
+  }
+
+  #slides-container .detail-button,
+  #slides-container:is(.layout-marquee, .layout-plate) .detail-button {
+    order: 1;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 3rem;
+    height: 3rem;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    gap: 0.3rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: rgb(109 109 110 / 0.72);
+  }
+
+  #slides-container .favorite-button,
+  #slides-container:is(.layout-marquee, .layout-plate) .favorite-button {
+    order: 2;
+    flex: 0 0 auto;
+    width: 3rem;
+    height: 3rem;
+    min-height: 44px;
+    border: 0;
+    border-radius: 0.35rem;
+    background: rgb(109 109 110 / 0.55);
+  }
+
+  #slides-container .detail-button .action-label {
+    display: inline;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  #slides-container .play-button::before,
+  #slides-container .detail-button::before,
+  #slides-container .favorite-button::before {
+    font-size: 1.35rem;
+  }
+
+  /* Pagination dots give way to the card rail on phones */
+  #slides-container .dots-container,
+  #slides-container:is(.layout-marquee, .layout-plate) .dots-container {
+    display: none;
+  }
+
+  /* Card rail: horizontal, snap-scrolling, lazy images */
+  #slides-container .mb-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(
+      var(--slideshow-height) - var(--slideshow-content-top) + 0.35rem
+    );
+    z-index: 6;
+    display: block;
+    color: #fff;
+  }
+
+  #slides-container .mb-rail[hidden] {
+    display: none;
+  }
+
+  #slides-container .mb-rail-title {
+    padding: 0 var(--slideshow-gutter) 0.35rem;
+    font-family: var(--slideshow-font);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  #slides-container .mb-rail-track {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.15rem var(--slideshow-gutter) 0.45rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--slideshow-gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  #slides-container .mb-rail-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  #slides-container .mb-rail-card {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(8.25rem, 42vw, 11rem);
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 0;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    background: #23252a;
+    color: #fff;
+    scroll-snap-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #slides-container .mb-rail-card::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.85), transparent);
+    pointer-events: none;
+  }
+
+  #slides-container .mb-rail-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #slides-container .mb-rail-label {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.4rem;
+    z-index: 1;
+    overflow: hidden;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #slides-container .mb-rail-card.is-active {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+  }
+
+  #slides-container .mb-rail-card:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* Touch targets and always-visible chrome (no hover-only controls) */
+  #slides-container .arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  #slides-container .pause-button,
+  #slides-container .ss-settings-toggle,
+  #slides-container .volume-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    opacity: 0.8;
+  }
+
+  /* Keep the chrome clear of the title block on the right */
+  #slides-container .pause-button {
+    top: 8rem;
+    right: 1rem;
+    bottom: auto;
+  }
+
+  #slides-container .ss-settings-toggle {
+    top: 8rem;
+    right: 4.25rem;
+    bottom: auto;
+  }
+
+  #slides-container .logo,
+  #slides-container:is(.layout-marquee, .layout-plate) .logo {
+    max-width: calc(100% - 7rem);
+  }
+
+  #slides-container .spec-line,
+  #slides-container:is(.layout-marquee, .layout-plate) .spec-line {
+    max-width: calc(100% - 7rem);
+  }
+
+  #slides-container .info-container,
+  #slides-container .genre {
+    max-width: calc(100% - 7rem);
+  }
+
+  #slides-container .play-button {
+    min-width: 0;
+  }
+
+  #slides-container .play-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #slides-container .pause-button i,
+  #slides-container .ss-settings-toggle i,
+  #slides-container .volume-toggle i {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 680px) {
+  :root,
+  :root.sspure-marquee,
+  :root.sspure-plate {
+    --slideshow-dots-reserve: 7.75rem;
+  }
+
+  #slides-container .logo-container,
+  #slides-container:is(.layout-marquee, .layout-plate) .logo-container {
+    height: clamp(2.5rem, 7.5vh, 4rem);
+  }
+
+  #slides-container .spec-rail {
+    display: none;
+  }
+
+  #slides-container .plot,
+  #slides-container:is(.layout-marquee, .layout-plate) .plot {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 620px) {
+  :root,
+  :root.sspure-marquee,
+  :root.sspure-plate {
+    --slideshow-dots-reserve: 6.75rem;
+  }
+
+  #slides-container .slide-content,
+  #slides-container:is(.layout-marquee, .layout-plate) .slide-content {
+    gap: 0.25rem;
+  }
+
+  #slides-container .logo-container,
+  #slides-container:is(.layout-marquee, .layout-plate) .logo-container {
+    height: clamp(2rem, 6vh, 3rem);
+    flex: 0 1 auto;
+    min-height: 1.5rem;
+  }
+
+  #slides-container .plot-container,
+  #slides-container:is(.layout-marquee, .layout-plate) .plot-container {
+    flex: 0 0 auto;
+  }
+
+  #slides-container .spec-line,
+  #slides-container:is(.layout-marquee, .layout-plate) .spec-line {
+    display: none;
+  }
+
+  #slides-container .play-button,
+  #slides-container:is(.layout-marquee, .layout-plate) .play-button,
+  #slides-container .detail-button,
+  #slides-container:is(.layout-marquee, .layout-plate) .detail-button,
+  #slides-container .favorite-button,
+  #slides-container:is(.layout-marquee, .layout-plate) .favorite-button {
+    height: 44px;
+  }
+
+  #slides-container .mb-rail-card {
+    width: clamp(7rem, 38vw, 9rem);
+  }
+
+  /* No room for corner chrome above the title block on very short phones. */
+  #slides-container .pause-button,
+  #slides-container .ss-settings-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) and (orientation: portrait) {
+  #slides-container .plot,
+  #slides-container:is(.layout-marquee, .layout-plate) .plot {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  #slides-container .detail-button .action-label {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  #slides-container .arrow {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #slides-container .ss-chrome {
+    opacity: 0.8;
+    visibility: visible;
+  }
+}

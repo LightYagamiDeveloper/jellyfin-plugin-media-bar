@@ -12,10 +12,17 @@ versioned releases.
 ### Added
 
 - Modelli di issue (problema, funzione) e di pull request in `.github/`.
+- Media Bar: su telefono, hero a tutto schermo e riga di card scorrevole con
+  scroll-snap, immagini lazy e controlli touch da almeno 44 px.
 
 ### Changed
 
 - README: titolo Markdown e badge reali (licenza, .NET, Jellyfin).
+- Compatibilità Jellyfin: matrice allineata alle ultime versioni supportate
+  (12.4.0 e 10.11.11), con il codice specifico scelto in base all'API della
+  versione.
+- Media Bar: il font delle icone viene dichiarato dal plugin, perché Jellyfin 12
+  non espone più la classe globale `material-icons`.
 
 ## [2026-10-31] — upstream
 
