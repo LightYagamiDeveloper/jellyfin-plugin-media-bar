@@ -1,6 +1,6 @@
 # Media Bar
 
-[![Licenza](https://img.shields.io/github/license/LightYagamiDeveloper/jellyfin-plugin-media-bar)](LICENSE.md)
+![Linguaggio](https://img.shields.io/badge/Linguaggio-C%23-512BD4) ![Licenza](https://img.shields.io/badge/Licenza-DBDPL-lightgrey) ![Versione](https://img.shields.io/badge/Versione-3.0.0.0-blue)
 [![.NET](https://img.shields.io/badge/.NET-net9.0%20%7C%20net10.0-512BD4)](https://dotnet.microsoft.com/)
 [![Jellyfin](https://img.shields.io/badge/Jellyfin-10.11.x%20%7C%2012.x-00A4DC)](https://jellyfin.org/)
 
