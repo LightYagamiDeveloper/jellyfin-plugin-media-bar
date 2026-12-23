@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Sicurezza
+    url: https://github.com/LightYagamiDeveloper/jellyfin-plugin-media-bar/blob/main/SECURITY.md
+    about: Per le vulnerabilità usa il canale riservato, non una issue pubblica.
+  - name: Documentazione
+    url: https://github.com/LightYagamiDeveloper/jellyfin-plugin-media-bar#readme
+    about: Installazione, uso e architettura sono nel README e in docs/.

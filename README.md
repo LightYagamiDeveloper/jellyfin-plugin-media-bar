@@ -1,5 +1,8 @@
-<h1 align="center">Media Bar</h1>
-<h2 align="center">Plugin per Jellyfin</h2>
+# Media Bar
+
+[![Licenza](https://img.shields.io/github/license/LightYagamiDeveloper/jellyfin-plugin-media-bar)](LICENSE.md)
+[![.NET](https://img.shields.io/badge/.NET-net9.0%20%7C%20net10.0-512BD4)](https://dotnet.microsoft.com/)
+[![Jellyfin](https://img.shields.io/badge/Jellyfin-10.11.x%20%7C%2012.x-00A4DC)](https://jellyfin.org/)
 
 Plugin Jellyfin che aggiunge la Media Bar, la barra dei contenuti in evidenza, alla pagina home dell'interfaccia web. Il frontend (JavaScript e CSS) è il lavoro originale di MakD, incluso in questo repository; il plugin C# lo inietta in `index.html` tramite il plugin [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation).
 

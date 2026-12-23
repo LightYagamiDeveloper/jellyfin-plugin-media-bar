@@ -9,6 +9,14 @@ versioned releases.
 
 ## [Unreleased]
 
+### Added
+
+- Modelli di issue (problema, funzione) e di pull request in `.github/`.
+
+### Changed
+
+- README: titolo Markdown e badge reali (licenza, .NET, Jellyfin).
+
 ## [2026-10-31] — upstream
 
 ### Published release
