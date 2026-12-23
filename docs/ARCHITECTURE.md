@@ -40,10 +40,10 @@ Se `UseAvatarsFile` è attivo, il contenuto di `avatars/list.txt` viene restitui
 
 Il progetto `src/Jellyfin.Plugin.MediaBar/Jellyfin.Plugin.MediaBar.csproj` seleziona target framework e versioni dei pacchetti Jellyfin in base a `JellyfinVersion`:
 
-- `10.11.x` → `net9.0`, NuGet `10.11.9` (per 10.11.10);
-- `12.x` → `net10.0`, valore predefinito `12.4.0`.
+- `10.11.x` → `net9.0`, pacchetto Jellyfin della stessa versione (linea 10.11, ultima `10.11.11`);
+- `12.x` → `net10.0`, valore predefinito `12.4.0` (ultima della linea).
 
 ```sh
 dotnet build src/Jellyfin.Plugin.MediaBar/Jellyfin.Plugin.MediaBar.csproj
-dotnet build src/Jellyfin.Plugin.MediaBar/Jellyfin.Plugin.MediaBar.csproj -p:JellyfinVersion=10.11.10
+dotnet build src/Jellyfin.Plugin.MediaBar/Jellyfin.Plugin.MediaBar.csproj -p:JellyfinVersion=10.11.11
 ```

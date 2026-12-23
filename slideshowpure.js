@@ -3162,6 +3162,123 @@ const SlideshowManager = {
     dots.forEach((dot, index) => {
       dot.classList.toggle("active", index === activeDotIndex);
     });
+
+    this.syncMobileRail();
+  },
+
+  createMobileRail() {
+    const container = SlideUtils.getOrCreateSlidesContainer();
+
+    let rail = container.querySelector(".mb-rail");
+    if (!rail) {
+      rail = SlideUtils.createElement("nav", {
+        className: "mb-rail",
+        "aria-label": LocalizationUtils.getLocalizedString(
+          "Featured",
+          "Featured",
+        ),
+      });
+      container.appendChild(rail);
+    }
+
+    rail.textContent = "";
+
+    const itemIds = STATE.slideshow.itemIds;
+    if (itemIds.length < 2) {
+      rail.hidden = true;
+      return;
+    }
+
+    const track = SlideUtils.createElement("div", {
+      className: "mb-rail-track",
+    });
+    const serverAddress = STATE.jellyfinData.serverAddress;
+
+    itemIds.forEach((itemId, index) => {
+      const item = STATE.slideshow.loadedItems[itemId];
+      if (!item) return;
+
+      const card = SlideUtils.createElement("button", {
+        className: "mb-rail-card",
+        type: "button",
+        "data-index": index,
+        "aria-label": item.Name || "",
+        onclick: (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          this.updateCurrentSlide(index);
+        },
+      });
+
+      const hasBackdrop = Boolean(
+        item.BackdropImageTags?.length || item.ImageTags?.Backdrop,
+      );
+      const imageType = hasBackdrop ? "Backdrop" : "Primary";
+      const image = SlideUtils.createElement("img", {
+        className: "mb-rail-image",
+        src: SlideCreator.buildImageUrl(
+          item,
+          imageType,
+          hasBackdrop ? 0 : undefined,
+          serverAddress,
+          40,
+        ),
+        alt: "",
+        loading: "lazy",
+        decoding: "async",
+      });
+
+      const label = SlideUtils.createElement(
+        "span",
+        { className: "mb-rail-label" },
+        item.Name || "",
+      );
+
+      card.append(image, label);
+      track.appendChild(card);
+    });
+
+    rail.hidden = track.children.length < 2;
+
+    const title = SlideUtils.createElement(
+      "div",
+      { className: "mb-rail-title" },
+      LocalizationUtils.getLocalizedString("Featured", "Featured"),
+    );
+    rail.append(title, track);
+
+    this.syncMobileRail();
+  },
+
+  syncMobileRail() {
+    const rail = document.querySelector("#slides-container .mb-rail");
+    if (!rail || rail.hidden) return;
+
+    const index = STATE.slideshow.currentSlideIndex;
+
+    rail.querySelectorAll(".mb-rail-card").forEach((card) => {
+      const isActive = Number(card.dataset.index) === index;
+      card.classList.toggle("is-active", isActive);
+      if (isActive) {
+        card.setAttribute("aria-current", "true");
+      } else {
+        card.removeAttribute("aria-current");
+      }
+    });
+
+    const active = rail.querySelector(`.mb-rail-card[data-index="${index}"]`);
+    const track = rail.querySelector(".mb-rail-track");
+    if (!active || !track) return;
+
+    const trackRect = track.getBoundingClientRect();
+    const cardRect = active.getBoundingClientRect();
+    if (cardRect.left < trackRect.left || cardRect.right > trackRect.right) {
+      active.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
   },
 
   restartProgress(slide) {
@@ -3719,13 +3836,17 @@ const SlideshowManager = {
 
   initTouchEvents() {
     const container = SlideUtils.getOrCreateSlidesContainer();
-    let touchStartX = 0;
+    let touchStartX = null;
     let touchEndX = 0;
+
+    const startsInRail = (event) =>
+      event.target instanceof Element &&
+      Boolean(event.target.closest(".mb-rail"));
 
     container.addEventListener(
       "touchstart",
       (e) => {
-        touchStartX = e.changedTouches[0].screenX;
+        touchStartX = startsInRail(e) ? null : e.changedTouches[0].screenX;
       },
       { passive: true },
     );
@@ -3733,6 +3854,7 @@ const SlideshowManager = {
     container.addEventListener(
       "touchend",
       (e) => {
+        if (touchStartX === null) return;
         touchEndX = e.changedTouches[0].screenX;
         this.handleSwipe(touchStartX, touchEndX);
       },
@@ -3973,6 +4095,7 @@ const SlideshowManager = {
       }
 
       this.createPaginationDots();
+      this.createMobileRail();
 
       STATE.slideshow.slideInterval = new SlideTimer(() => {
         if (
