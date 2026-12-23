@@ -23,11 +23,11 @@ namespace Jellyfin.Plugin.MediaBar.Services
         public string Name => "MediaBar Startup";
 
         public string Key => "Jellyfin.Plugin.MediaBar.Startup";
-        
+
         public string Description => "Startup Service for MediaBar";
-        
+
         public string Category => "Startup Services";
-        
+
         private readonly IServerApplicationHost m_serverApplicationHost;
         private readonly ILogger<MediaBarPlugin> m_logger;
         private readonly IUserManager m_userManager;
@@ -45,7 +45,7 @@ namespace Jellyfin.Plugin.MediaBar.Services
         public Task ExecuteAsync(IProgress<double> progress, CancellationToken cancellationToken)
         {
             m_logger.LogInformation($"MediaBar Startup. Registering file transformations.");
-            
+
             List<JObject> payloads = new List<JObject>();
 
             {
@@ -55,7 +55,7 @@ namespace Jellyfin.Plugin.MediaBar.Services
                 payload.Add("callbackAssembly", GetType().Assembly.FullName);
                 payload.Add("callbackClass", typeof(TransformationPatches).FullName);
                 payload.Add("callbackMethod", nameof(TransformationPatches.IndexHtml));
-                
+
                 payloads.Add(payload);
             }
             {
@@ -65,7 +65,7 @@ namespace Jellyfin.Plugin.MediaBar.Services
                 payload.Add("callbackAssembly", GetType().Assembly.FullName);
                 payload.Add("callbackClass", typeof(TransformationPatches).FullName);
                 payload.Add("callbackMethod", nameof(TransformationPatches.AvatarsList));
-                
+
                 payloads.Add(payload);
             }
 

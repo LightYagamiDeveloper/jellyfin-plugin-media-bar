@@ -21,14 +21,14 @@ namespace Jellyfin.Plugin.MediaBar.Helpers
 
             return AvatarsList(payload, playlistManager, userManager) ?? "";
         }
-        
+
         private static string? AvatarsList(PatchRequestPayload payload, IPlaylistManager playlistManager, IUserManager userManager)
         {
             if (MediaBarPlugin.Instance.Configuration.UseAvatarsFile)
             {
                 return payload.Contents;
             }
-            
+
             IEnumerable<Guid> allUserIds = userManager.GetAllUserIds();
 
             Playlist? playlist = null;
@@ -57,9 +57,9 @@ namespace Jellyfin.Plugin.MediaBar.Helpers
             StringWriter stringWriter = new StringWriter();
 
             stringWriter.WriteLine(MediaBarPlugin.Instance.Configuration.AvatarsPlaylist);
-                
+
             List<Guid> idsWritten = new List<Guid>();
-                
+
             foreach (Tuple<LinkedChild, BaseItem> item in itemsRaw)
             {
                 BaseItem itemToUse = item.Item2;
@@ -81,17 +81,17 @@ namespace Jellyfin.Plugin.MediaBar.Helpers
                 // For some reason the JF api doesn't treat GUIDs correctly
                 stringWriter.WriteLine(id.ToString().Replace("-", ""));
             }
-            
+
             return stringWriter.ToString();
         }
-        
+
         public static string IndexHtml(PatchRequestPayload payload)
         {
             if (MediaBarPlugin.Instance.Configuration.Enabled == MediaBarState.Disabled)
             {
                 return payload.Contents ?? string.Empty;
             }
-            
+
             Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream($"{typeof(MediaBarPlugin).Namespace}.Inject.index.html")!;
             using TextReader reader = new StreamReader(stream);
 
@@ -130,7 +130,7 @@ namespace Jellyfin.Plugin.MediaBar.Helpers
             using TextReader reader = new StreamReader(stream);
 
             string regex = Regex.Replace(payload.Contents!, "(id=\"homeTab\" data-index=\"0\">)", $"$1{reader.ReadToEnd()}");
-            
+
             return regex;
         }
 
@@ -138,7 +138,7 @@ namespace Jellyfin.Plugin.MediaBar.Helpers
         {
             string replacementText =
                 "window.PlaybackManager=this.playbackManager;console.log(\"PlaybackManager is now globally available:\",window.PlaybackManager);";
-            
+
             string regex = Regex.Replace(payload.Contents!, @"(this\.playbackManager=e,)", $"$1{replacementText}");
 
             return regex;
