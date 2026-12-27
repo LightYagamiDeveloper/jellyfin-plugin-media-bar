@@ -73,7 +73,7 @@ versioned releases.
 
 ## [2026-08-28]
 
-### Added
+### Library selection
 
 - Multi-choice library selection and filtering in the plugin settings.
 

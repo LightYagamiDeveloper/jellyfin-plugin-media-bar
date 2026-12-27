@@ -6,7 +6,8 @@ Una riga per ogni modifica rilevante.
 
 ## Perché
 
-Il problema che risolve o la richiesta a cui risponde (collega la issue: `Closes #...`).
+Il problema che risolve o la richiesta a cui risponde (collega la
+issue: `Closes #...`).
 
 ## Come l'ho provato
 

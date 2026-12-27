@@ -68,7 +68,7 @@
 }
 
 .bar-loading {
-  z-index: 99999999 !important;
+  z-index: 99999999;
   position: fixed;
   top: 0;
   left: 0;
@@ -453,7 +453,7 @@
 }
 
 .backdrop.image-failed {
-  opacity: 0 !important;
+  opacity: 0;
 }
 
 .backdrop-overlay {
@@ -711,12 +711,12 @@
   font-weight: 500;
 }
 
-.community-rating-star {
+.material-icons.community-rating-star {
   color: #f2b01e;
   font-size: 1.4em;
-  height: auto !important;
+  height: auto;
   margin-right: 0.125em;
-  width: auto !important;
+  width: auto;
 }
 
 .star-rating-container {
@@ -778,12 +778,12 @@
   .video-container,
   .arrow,
   .volume-toggle {
-    display: none !important;
+    display: none;
   }
 
   .backdrop.with-video {
-    width: 100% !important;
-    mask-image: none !important;
+    width: 100%;
+    mask-image: none;
   }
 
   .backdrop {
@@ -920,30 +920,6 @@
 
   .logo-container {
     height: 26vh;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backdrop.animate,
-  .logo.animate {
-    animation: none !important;
-  }
-
-  .slide,
-  .backdrop,
-  .dot,
-  .arrow,
-  .plot-container,
-  .video-container,
-  .play-button,
-  .detail-button,
-  .favorite-button,
-  .pause-button,
-  .volume-toggle,
-  .progress-bar,
-  .unfilled-bar,
-  .bar-loading {
-    transition: none !important;
   }
 }
 
@@ -2062,7 +2038,7 @@
     color 0.18s ease;
 }
 
-.ss-choice-btn:hover:not(:disabled):not(.is-active) {
+.ss-choice-btn:hover:not(:disabled, .is-active) {
   color: #fff;
 }
 
@@ -2708,5 +2684,34 @@
   #slides-container .ss-chrome {
     opacity: 0.8;
     visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop.animate,
+  .logo.animate,
+  .backdrop.low-quality,
+  .backdrop.high-quality,
+  .logo.low-quality,
+  .logo.high-quality {
+    animation: none;
+    transition: none;
+  }
+
+  #slides-container .slide,
+  #slides-container .backdrop,
+  #slides-container .dots-container .dot,
+  #slides-container .arrow,
+  #slides-container .plot-container,
+  #slides-container .video-container,
+  #slides-container .play-button,
+  #slides-container .detail-button,
+  #slides-container .favorite-button,
+  #slides-container .pause-button,
+  #slides-container .volume-toggle,
+  .bar-loading,
+  .progress-bar,
+  .unfilled-bar {
+    transition: none;
   }
 }

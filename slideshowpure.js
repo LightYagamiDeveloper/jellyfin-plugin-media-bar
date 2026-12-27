@@ -138,6 +138,18 @@ const STORED_CONFIG_KEY = "mediabar.config";
 const STORED_CONFIG_VERSION = 1;
 const RATING_FRACTION_DIGITS = 1;
 const CRITIC_FRACTION_DIGITS = 0;
+// 100ns ticks per minute, the unit of Jellyfin's RunTimeTicks.
+const TICKS_PER_MINUTE = 10_000_000 * 60;
+
+// Uniform random in [0, 1) from the platform CSPRNG.
+const randomUnit = () => {
+  const buffer = new Uint32Array(1);
+  window.crypto.getRandomValues(buffer);
+  return buffer[0] / 2 ** 32;
+};
+
+const prefersReducedMotion = () =>
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
 const CONFIG_RULES = {
   shuffleInterval: [2000, 600000],
@@ -678,7 +690,7 @@ const initLoadingScreen = () => {
   const progressInterval = setInterval(() => {
     if (progress < 95) {
       lastIncrement = Math.max(0.5, lastIncrement * 0.98);
-      const randomFactor = 0.8 + Math.random() * 0.4;
+      const randomFactor = 0.8 + randomUnit() * 0.4;
       const increment = lastIncrement * randomFactor;
       progress += increment;
       progress = Math.min(progress, 95);
@@ -727,7 +739,9 @@ const initLoadingScreen = () => {
     clearInterval(checkInterval);
     clearTimeout(safetyTimeout);
 
-    progressBar.style.transition = "width 300ms ease-in-out";
+    progressBar.style.transition = prefersReducedMotion()
+      ? "none"
+      : "width 300ms ease-in-out";
     progressBar.style.width = "100%";
     unfilledBar.style.width = "0%";
 
@@ -899,7 +913,7 @@ const SlideUtils = {
   shuffleArray(array) {
     const newArray = [...array];
     for (let i = newArray.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(randomUnit() * (i + 1));
       [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
     }
     return newArray;
@@ -930,7 +944,7 @@ const SlideUtils = {
         .filter((index) => index !== -1);
       if (!spare.length) break;
 
-      const to = spare[Math.floor(Math.random() * spare.length)];
+      const to = spare[Math.floor(randomUnit() * spare.length)];
       [result[from], result[to]] = [result[to], result[from]];
     }
 
@@ -1468,7 +1482,7 @@ const LocalizationUtils = {
       } catch (error) {
         console.error("Error loading translations:", error);
       } finally {
-        delete this.isLoading[locale];
+        this.isLoading[locale] = null;
       }
     })();
 
@@ -1482,7 +1496,7 @@ const LocalizationUtils = {
 
     if (args.length > 0) {
       for (let i = 0; i < args.length; i++) {
-        translated = translated.replace(new RegExp(`\\{${i}\\}`, "g"), args[i]);
+        translated = translated.split(`{${i}}`).join(args[i]);
       }
     }
 
@@ -1500,6 +1514,16 @@ const ApiUtils = {
       "enableImageTypes=Backdrop,Logo,Primary",
       "enableTotalRecordCount=false",
     ].join("&");
+  },
+
+  // Absolute URL on the Jellyfin server, refusing any other origin.
+  serverUrl(path) {
+    const base = STATE.jellyfinData.serverAddress;
+    const url = new URL(path, base);
+    if (url.origin !== new URL(base).origin) {
+      throw new Error(`MediaBar: refusing cross-origin URL ${url.origin}`);
+    }
+    return url.href;
   },
 
   async fetchItemsByIds(ids) {
@@ -1673,16 +1697,26 @@ const ApiUtils = {
   },
 
   async fetchItemPage(types, limit, library = null) {
-    const response = await fetch(
-      `${STATE.jellyfinData.serverAddress}/Items` +
-        `?IncludeItemTypes=${types}&Recursive=true&hasOverview=true` +
-        `&imageTypes=Logo,Backdrop&SortBy=Random&isPlayed=False` +
-        `&Limit=${limit}&${this.itemFieldsQuery()}` +
-        (library ? `&ParentId=${encodeURIComponent(library.Id)}` : ""),
-      {
-        headers: this.getAuthHeaders(),
-      },
-    );
+    const query = new URLSearchParams({
+      IncludeItemTypes: types,
+      Recursive: "true",
+      hasOverview: "true",
+      imageTypes: "Logo,Backdrop",
+      SortBy: "Random",
+      isPlayed: "False",
+      Limit: String(limit),
+    });
+    this.itemFieldsQuery()
+      .split("&")
+      .forEach((pair) => {
+        const [key, value = ""] = pair.split("=");
+        query.set(key, value);
+      });
+    if (library) query.set("ParentId", library.Id);
+
+    const response = await fetch(this.serverUrl(`/Items?${query}`), {
+      headers: this.getAuthHeaders(),
+    });
 
     if (!response.ok) {
 
@@ -1931,7 +1965,9 @@ const ApiUtils = {
     try {
       const isFavorite = button.classList.contains("favorited");
 
-      const url = `${STATE.jellyfinData.serverAddress}/UserFavoriteItems/${itemId}`;
+      const url = this.serverUrl(
+        `/UserFavoriteItems/${encodeURIComponent(itemId)}`,
+      );
       const method = isFavorite ? "DELETE" : "POST";
 
       const response = await fetch(url, {
@@ -2675,7 +2711,7 @@ const SlideCreator = {
             );
       add(seasonText, String(item.ChildCount));
     } else if (typeof item.RunTimeTicks === "number" && item.RunTimeTicks > 0) {
-      const totalMinutes = Math.round(item.RunTimeTicks / 600000000);
+      const totalMinutes = Math.round(item.RunTimeTicks / TICKS_PER_MINUTE);
       const hours = Math.floor(totalMinutes / 60);
       const minutes = totalMinutes % 60;
       add(
@@ -2783,7 +2819,7 @@ const SlideCreator = {
       push("runtime", `${item.ChildCount} ${seasonText}`);
     } else if (typeof item.RunTimeTicks === "number" && item.RunTimeTicks > 0) {
 
-      const totalMinutes = Math.round(item.RunTimeTicks / 600000000);
+      const totalMinutes = Math.round(item.RunTimeTicks / TICKS_PER_MINUTE);
       const hours = Math.floor(totalMinutes / 60);
       const minutes = totalMinutes % 60;
       push("runtime", hours ? `${hours}h ${minutes}m` : `${minutes}m`);
@@ -2968,11 +3004,11 @@ const SlideCreator = {
         e.preventDefault();
         e.stopPropagation();
         if (window.Emby && window.Emby.Page) {
-          Emby.Page.show(
+          window.Emby.Page.show(
             `/details?id=${itemId}&serverId=${STATE.jellyfinData.serverId}`,
           );
         } else {
-          window.location.href = `#/details?id=${itemId}&serverId=${STATE.jellyfinData.serverId}`;
+          window.location.hash = `#/details?id=${encodeURIComponent(itemId)}&serverId=${encodeURIComponent(STATE.jellyfinData.serverId)}`;
         }
       },
     });
@@ -3671,7 +3707,7 @@ const SlideshowManager = {
           } catch (e) {
             console.warn("Error destroying player:", e);
           }
-          delete STATE.slideshow.players[itemId];
+          STATE.slideshow.players[itemId] = null;
         }
 
         const slide = document.querySelector(
@@ -3679,8 +3715,8 @@ const SlideshowManager = {
         );
         if (slide) slide.remove();
 
-        delete STATE.slideshow.createdSlides[itemId];
-        delete STATE.slideshow.slideVideoIds[itemId];
+        STATE.slideshow.createdSlides[itemId] = null;
+        STATE.slideshow.slideVideoIds[itemId] = null;
       }
     });
   },
@@ -4164,7 +4200,9 @@ const LayoutSync = {
     window.addEventListener("resize", () => this.update(), { passive: true });
     window.addEventListener("hashchange", () => this.update());
 
-    document.fonts?.ready?.then(() => this.update()).catch(() => {});
+    document.fonts?.ready
+      ?.then(() => this.update())
+      .catch((error) => console.warn("Font readiness check failed:", error));
 
     const ready = () =>
       document.querySelector(".page") &&

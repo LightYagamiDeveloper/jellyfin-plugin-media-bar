@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "metadata": {
+    "source": "local",
+    "provider": null,
+    "organization": null,
+    "repositoryId": null,
+    "repositoryName": null,
+    "createdAt": "2026-12-27T20:52:37.034Z",
+    "updatedAt": "2026-12-27T20:52:37.034Z",
+    "languages": [
+      "CSS",
+      "CSharp",
+      "HTML",
+      "Javascript",
+      "Markdown",
+      "YAML"
+    ]
+  },
+  "tools": [
+    {
+      "toolId": "markdownlint",
+      "localConfigurationFile": ".markdownlint.yml",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    }
+  ],
+  "exclude": []
+}
