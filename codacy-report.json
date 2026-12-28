@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "startedAt": "2026-12-27T21:02:17.238Z",
+    "completedAt": "2026-12-27T21:03:03.009Z",
+    "durationMs": 45771,
+    "repositoryRoot": "D:\\repo\\jellyfin-plugin-media-bar",
+    "executionMode": "standard",
+    "phaseTimings": {
+      "availabilityMs": 5046,
+      "fileDiscoveryMs": 28716,
+      "fileRoutingMs": 1,
+      "toolExecutionMs": 204,
+      "installMs": 0,
+      "toolUpdateMs": 0
+    }
+  },
+  "capability": {
+    "ready": [
+      {
+        "toolId": "markdownlint",
+        "displayName": "markdownlint",
+        "version": "0.41.1",
+        "installation": "codacy",
+        "runner": "local",
+        "filesRouted": 9,
+        "configSource": "local",
+        "configPath": "D:\\repo\\jellyfin-plugin-media-bar\\.markdownlint.yml"
+      }
+    ],
+    "unavailable": [],
+    "checkedAt": "2026-12-27T21:02:34.087Z"
+  },
+  "issues": [],
+  "errors": [
+    {
+      "toolId": "markdownlint",
+      "phase": "toolConfig",
+      "kind": "ConfigReadError",
+      "message": "Failed to read config file D:\\repo\\jellyfin-plugin-media-bar\\.markdownlint.yml: Unable to parse 'D:\\repo\\jellyfin-plugin-media-bar\\.markdownlint.yml'; Parser 0: Unexpected token 'M', \"MD043:\r\n  \"... is not valid JSON",
+      "level": "warning"
+    }
+  ],
+  "toolResults": [
+    {
+      "toolId": "markdownlint",
+      "status": "success",
+      "issueCount": 0,
+      "errorCount": 1,
+      "durationMs": 203,
+      "filesAnalyzed": 9
+    }
+  ]
+}
