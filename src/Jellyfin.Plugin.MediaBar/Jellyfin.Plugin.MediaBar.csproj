@@ -71,8 +71,8 @@
     <ItemGroup>
         <None Include="..\..\README.md" />
         <None Include="..\logo.png" CopyToOutputDirectory="Always" />
-        <!-- Served by MediaBarController at /MediaBar/slideshowpure.{js,css} -->
-        <EmbeddedResource Include="..\..\slideshowpure.js" LogicalName="Jellyfin.Plugin.MediaBar.Inject.slideshowpure.js" />
+        <!-- Served by MediaBarController at /MediaBar/{filename} -->
+        <EmbeddedResource Include="..\..\slideshowpure*.js" LogicalName="Jellyfin.Plugin.MediaBar.Inject.%(Filename)%(Extension)" />
         <EmbeddedResource Include="..\..\slideshowpure.css" LogicalName="Jellyfin.Plugin.MediaBar.Inject.slideshowpure.css" />
     </ItemGroup>
 
