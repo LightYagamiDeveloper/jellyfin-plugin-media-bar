@@ -10,7 +10,7 @@ namespace Jellyfin.Plugin.MediaBar.Configuration
 
     public class PluginConfiguration : BasePluginConfiguration
     {
-        private const string EmbeddedVersionValue = "embedded";
+        private static readonly string EmbeddedVersionValue = "embedded";
 
         public static string EmbeddedVersion => EmbeddedVersionValue;
 
